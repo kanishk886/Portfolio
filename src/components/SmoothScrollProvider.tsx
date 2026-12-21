@@ -47,7 +47,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     updatePreference();
     mediaQuery.addEventListener("change", updatePreference);
 
-    if (mediaQuery.matches) {
+    if (mediaQuery.matches || !window.matchMedia("(pointer: fine)").matches) {
       ScrollTrigger.refresh();
       return () => mediaQuery.removeEventListener("change", updatePreference);
     }

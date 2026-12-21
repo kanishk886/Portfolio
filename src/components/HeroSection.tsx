@@ -358,11 +358,11 @@ export function HeroSection({ ready }: HeroSectionProps) {
                   {/* Subtle layered depth echo */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none select-none hidden sm:block absolute top-[3px] left-[3px] font-display font-extrabold tracking-[-0.04em] leading-[0.88] text-[clamp(2.65rem,5.1vw,5.15rem)] text-[#080808]/[0.06]"
+                    className="pointer-events-none select-none hidden sm:block absolute top-[3px] left-[3px] font-display font-extrabold tracking-[-0.04em] leading-[0.88] text-[clamp(2.25rem,5.1vw,5.15rem)] text-[#080808]/[0.06]"
                   >
                     {PROFILE.firstName}
                   </span>
-                  <h1 className="relative font-display font-extrabold tracking-[-0.04em] leading-[0.88] text-[clamp(2.65rem,5.1vw,5.15rem)] text-[#080808]">
+                  <h1 className="relative font-display font-extrabold tracking-[-0.04em] leading-[0.88] text-[clamp(2.25rem,5.1vw,5.15rem)] text-[#080808]">
                     <span className="block">{PROFILE.firstName}</span>
                     <span
                       ref={surnameRef}

@@ -39,7 +39,11 @@ export function SystemLoader({
   const dismissLoader = useCallback(() => {
     if (dismissedRef.current) return;
     dismissedRef.current = true;
-    sessionStorage.setItem(SESSION_KEY, "1");
+    try {
+      sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      // Ignore storage access errors in restricted mobile webviews
+    }
 
     const el = containerRef.current;
     if (!el) {
@@ -62,7 +66,12 @@ export function SystemLoader({
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1";
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem(SESSION_KEY) === "1";
+    } catch {
+      alreadySeen = false;
+    }
     const hasHash = Boolean(window.location.hash);
 
     if (reduced || ((alreadySeen || hasHash) && !forceReplay)) {
@@ -101,6 +110,12 @@ export function SystemLoader({
       tlRef.current = tl;
     });
 
+    // Guarantee loader dismissal even if mobile browser throttles GSAP frames
+    const fallbackTimer = window.setTimeout(() => {
+      tlRef.current?.kill();
+      dismissLoader();
+    }, 3000);
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         tlRef.current?.kill();
@@ -111,6 +126,7 @@ export function SystemLoader({
 
     return () => {
       cancelAnimationFrame(startRaf);
+      window.clearTimeout(fallbackTimer);
       tlRef.current?.kill();
       window.removeEventListener("keydown", handleKeyDown);
     };

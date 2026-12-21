@@ -259,11 +259,42 @@ export function CertificateModal({
 
         <div className="p-4 sm:p-6 bg-[#0D0D0D]">
           {isPdf ? (
-            <iframe
-              src={certificate.file}
-              title={certificate.title}
-              className="h-[72vh] w-full border border-white/15 bg-white"
-            />
+            <>
+              <iframe
+                src={certificate.file}
+                title={certificate.title}
+                className="hidden sm:block h-[72vh] w-full border border-white/15 bg-white"
+              />
+              <div className="sm:hidden flex flex-col items-center justify-center gap-4 border border-white/15 bg-[#080808] p-6 text-center">
+                <FileText className="h-10 w-10 text-white/75" />
+                <div className="space-y-1">
+                  <p className="font-sans text-sm font-semibold text-white">
+                    {certificate.title}
+                  </p>
+                  <p className="font-mono text-[11px] text-white/60">
+                    Mobile browsers open PDFs in your device&apos;s native viewer.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <a
+                    href={certificate.file}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-white bg-white px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#080808]"
+                  >
+                    <span>Open PDF</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={certificate.file}
+                    download
+                    className="inline-flex items-center gap-2 border border-white/30 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white"
+                  >
+                    <span>Download</span>
+                  </a>
+                </div>
+              </div>
+            </>
           ) : (
             <div className="relative h-[70vh] w-full border border-white/15 bg-[#080808]">
               <Image
